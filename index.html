@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F2EA">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ZenGok">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="description" content="Free guided breathing, ad-free browser ambient sounds with a 60s sleep fade-out, and local-only journaling. No account, no tracking, works offline.">
+  <link rel="canonical" href="https://zengok.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ZenGok">
+  <meta property="og:title" content="ZenGok — Free Breathing Timer &amp; Ad-Free Ambient Sounds">
+  <meta property="og:description" content="Free guided breathing, ad-free browser ambient sounds with a 60s sleep fade-out, and local-only journaling. No account, no tracking.">
+  <meta property="og:url" content="https://zengok.com/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ZenGok — Free Breathing Timer &amp; Ad-Free Ambient Sounds">
+  <meta name="twitter:description" content="Free guided breathing, ad-free browser ambient sounds with a 60s sleep fade-out, and local-only journaling. No account, no tracking.">
+  <title>ZenGok — Free Breathing Timer &amp; Ad-Free Ambient Sounds</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M10.34 14.6 A7 7 0 1 1 14.6 10.34' stroke='%23B03A2A' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "ZenGok",
+        "url": "https://zengok.com/",
+        "email": "admin@zengok.com"
+      },
+      {
+        "@type": "WebSite",
+        "name": "ZenGok",
+        "url": "https://zengok.com/",
+        "inLanguage": ["en"],
+        "description": "A quiet place to breathe. Guided breathing, ambient sound, and short reflections."
+      },
+      {
+        "@type": "WebApplication",
+        "name": "ZenGok",
+        "url": "https://zengok.com/",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Web Browser",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "Guided 4-7-8, Gentle 4-6, Resonance 5-5, Physiological Sigh, and Box breathing with optional eyes-closed audio cues",
+          "Ad-free browser-synthesized ambient nature sounds, brown and pink noise, and long soundscapes with 60-second soft fade-out sleep timer up to 3 hours",
+          "Local-only reflection journal with 30 daily quiet questions, 28-day non-punitive state calendar, and plain-text export",
+          "Offline-ready Progressive Web App with zero sign-up and zero tracking cookies"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does ZenGok require an account or tracking cookies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. ZenGok is free to use directly in your browser with no sign-up, no tracking cookies, and no cloud account. Your journal and practice log stay on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can ZenGok play ad-free ambient sounds for sleep or long focus sessions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. ZenGok synthesizes rain, wind, stream, brown noise, pink noise, and long ambient soundscapes locally in your browser with zero ads, a two-layer mixer, timers up to 3 hours or continuous playback, and a soft 60-second fade-out."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ZenGok work offline on mobile and desktop?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. ZenGok supports Progressive Web App home-screen installation and caches core breathing, local sound synthesis, and journal tools for offline use."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body data-view="home">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Matte paper grain overlay (SVG feTurbulence, opacity ~0.04, non-directional) -->
+  <svg class="paper-grain" aria-hidden="true" width="100%" height="100%">
+    <filter id="zengok-paper-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#zengok-paper-noise)"/>
+  </svg>
+
+  <div class="page-shell">
+    <!-- Top Header -->
+    <header class="site-header">
+      <div class="top-nav">
+        <a class="wordmark" href="#home" data-nav="home" aria-label="ZEN GOK Home">
+          <span class="wordmark-text">ZEN G</span><svg class="wordmark-o" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.34 14.6 A7 7 0 1 1 14.6 10.34" stroke="#B03A2A" stroke-width="2.2" stroke-linecap="round"/></svg><span class="wordmark-text wordmark-k">K</span>
+        </a>
+
+        <nav class="desktop-links" aria-label="Primary">
+          <a href="#breathing" class="nav-item" data-nav="breathing">Breathing</a>
+          <a href="#sounds" class="nav-item" data-nav="sounds">Sounds</a>
+          <a href="#journal" class="nav-item" data-nav="journal">Journal</a>
+          <a href="#learn" class="nav-item" data-nav="learn">Learn</a>
+          <a href="#about" class="nav-item" data-nav="about">About</a>
+        </nav>
+
+        <div class="header-right">
+          <button type="button" id="sound-toggle" class="sound-btn" aria-pressed="false">
+            <svg class="sound-icon" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3.5 7.5H6.8L11 4V16L6.8 12.5H3.5V7.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+              <path class="wave-on" d="M14 7.2C15.1 8.1 15.7 9 15.7 10C15.7 11 15.1 11.9 14 12.8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+              <path class="wave-off" d="M14 8L17.5 11.5M17.5 8L14 11.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+            </svg>
+            <span id="sound-toggle-label">Sound Off</span>
+          </button>
+
+          <button type="button" id="menu-toggle" class="menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menu">
+            <svg width="20" height="16" viewBox="0 0 20 16" fill="none" aria-hidden="true">
+              <line x1="0" y1="2" x2="20" y2="2" stroke="currentColor" stroke-width="1.2"/>
+              <line x1="0" y1="8" x2="20" y2="8" stroke="currentColor" stroke-width="1.2"/>
+              <line x1="0" y1="14" x2="20" y2="14" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Navigation (sharp right-angle, no rounded box) -->
+      <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" hidden>
+        <a href="#breathing" class="drawer-item" data-nav="breathing">Breathing</a>
+        <a href="#sounds" class="drawer-item" data-nav="sounds">Sounds</a>
+        <a href="#journal" class="drawer-item" data-nav="journal">Journal</a>
+        <a href="#learn" class="drawer-item" data-nav="learn">Learn</a>
+        <a href="#about" class="drawer-item" data-nav="about">About</a>
+      </nav>
+    </header>
+
+    <!-- Main Stage -->
+    <main id="main-content" class="main-stage" tabindex="-1">
+      <!-- ==================== VIEW: HOME ==================== -->
+      <section id="view-home" class="view-panel view-home" aria-labelledby="hero-heading">
+        <div class="hero">
+          <h1 id="hero-heading" class="hero-title">A quiet place<br class="mob-br"> to breathe</h1>
+          <p class="hero-sub">Guided breathing, ambient sound, and short reflections.</p>
+
+          <!-- Sole Focal Point: 4-7-8 Breathing Ring SVG -->
+          <div class="ring-stage" id="hero-ring-stage">
+            <svg class="ring-bg-arcs" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+              <circle cx="210" cy="210" r="154" stroke="#2F3B33" stroke-width="1" stroke-opacity="0.045" stroke-dasharray="140 48 90 36"/>
+              <circle cx="210" cy="210" r="180" stroke="#2F3B33" stroke-width="1" stroke-opacity="0.035" stroke-dasharray="180 65 110 55"/>
+              <circle cx="210" cy="210" r="206" stroke="#2F3B33" stroke-width="1" stroke-opacity="0.025" stroke-dasharray="210 90 130 70"/>
+            </svg>
+
+            <svg class="ring-svg" viewBox="0 0 280 280" fill="none" role="img" aria-label="Breathing rhythm ring, 4 7 8 cadence">
+              <!-- Four concentric circles: inner to outer opacity 0.9 / 0.7 / 0.45 / 0.25 -->
+              <circle cx="140" cy="140" r="88" stroke="#2F3B33" stroke-width="1" stroke-opacity="0.9"/>
+              <circle cx="140" cy="140" r="102" stroke="#2F3B33" stroke-width="1" stroke-opacity="0.7"/>
+              <circle cx="140" cy="140" r="116" stroke="#2F3B33" stroke-width="1" stroke-opacity="0.45"/>
+              <circle cx="140" cy="140" r="130" stroke="#2F3B33" stroke-width="1" stroke-opacity="0.25"/>
+              <!-- Outer progress arc: ~28% of circumference (2*pi*130 = 816.81, 28% = 228.7) -->
+              <circle class="ring-progress-arc" cx="140" cy="140" r="130" stroke="#2F3B33" stroke-width="1.6" stroke-opacity="1" stroke-dasharray="228.7 588.1" stroke-linecap="butt" transform="rotate(-90 140 140)"/>
+            </svg>
+
+            <div class="ring-readout" aria-live="off">
+              <span class="ring-phase" id="hero-ring-phase">Breathe in</span>
+              <span class="ring-clock" id="hero-ring-clock">0:47</span>
+              <span class="ring-cadence">4 · 7 · 8</span>
+            </div>
+          </div>
+
+          <!-- Four Guarantees -->
+          <ul class="guarantees" aria-label="Privacy guarantees">
+            <li class="guarantee-item">
+              <svg class="g-icon" width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <rect x="4" y="8" width="10" height="7" stroke="currentColor" stroke-width="1.25"/>
+                <path d="M6.5 8V5.8C6.5 4.4 7.6 3.3 9 3.3C10.4 3.3 11.5 4.4 11.5 5.8V8" stroke="currentColor" stroke-width="1.25"/>
+              </svg>
+              <span>No sign-up</span>
+            </li>
+            <li class="guarantee-item">
+              <svg class="g-icon" width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M2.2 9C3.8 6.2 6.2 4.8 9 4.8C11.8 4.8 14.2 6.2 15.8 9C14.2 11.8 11.8 13.2 9 13.2C6.2 13.2 3.8 11.8 2.2 9Z" stroke="currentColor" stroke-width="1.25"/>
+                <circle cx="9" cy="9" r="2.1" stroke="currentColor" stroke-width="1.25"/>
+                <line x1="3" y1="15" x2="15" y2="3" stroke="currentColor" stroke-width="1.25"/>
+              </svg>
+              <span>No tracking</span>
+            </li>
+            <li class="guarantee-item">
+              <svg class="g-icon" width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <rect x="2.5" y="3.5" width="13" height="11" stroke="currentColor" stroke-width="1.25"/>
+                <line x1="2.5" y1="6.8" x2="15.5" y2="6.8" stroke="currentColor" stroke-width="1.25"/>
+              </svg>
+              <span>Stays local</span>
+            </li>
+            <li class="guarantee-item">
+              <svg class="g-icon" width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M14.5 3.6C10.2 3.5 6.4 5.6 4.7 9.2C3.9 10.8 3.7 12.5 3.8 14.1C5.5 14.2 7.2 13.8 8.8 13C12.3 11.2 14.4 7.7 14.5 3.6Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                <path d="M3.9 14L11.5 6.9" stroke="currentColor" stroke-width="1.2"/>
+              </svg>
+              <span>Free forever</span>
+            </li>
+          </ul>
+
+          <!-- Primary CTA -->
+          <div class="hero-cta-wrap">
+            <button type="button" id="hero-start-breathing" class="btn-primary hero-cta" data-nav="breathing" data-autostart="1">Breathe now · 2 minutes</button>
+          </div>
+        </div>
+
+        <!-- Two Borderless Feature Areas (separated by faint faded vertical line on desktop) -->
+        <div class="feature-split" aria-label="Core practices">
+          <article class="feature-area">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <svg class="feature-icon" width="44" height="44" viewBox="0 0 44 44" fill="none">
+                <line x1="8" y1="19" x2="8" y2="25" stroke="currentColor" stroke-width="1.6"/>
+                <line x1="13" y1="14" x2="13" y2="30" stroke="currentColor" stroke-width="1.6"/>
+                <line x1="18" y1="17" x2="18" y2="27" stroke="currentColor" stroke-width="1.6"/>
+                <line x1="22" y1="9" x2="22" y2="35" stroke="currentColor" stroke-width="1.6"/>
+                <line x1="26" y1="15" x2="26" y2="29" stroke="currentColor" stroke-width="1.6"/>
+                <line x1="31" y1="12" x2="31" y2="32" stroke="currentColor" stroke-width="1.6"/>
+                <line x1="36" y1="18" x2="36" y2="26" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <div class="feature-body">
+              <h2 class="feature-title">Sounds</h2>
+              <p class="feature-desc">Rain, wind, water. Plays from your device.</p>
+              <a href="#sounds" class="feature-link" data-nav="sounds">Explore →</a>
+            </div>
+          </article>
+
+          <div class="feature-divider" aria-hidden="true"></div>
+
+          <article class="feature-area">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <svg class="feature-icon" width="44" height="44" viewBox="0 0 44 44" fill="none">
+                <rect x="11" y="7" width="22" height="30" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="16" y1="14" x2="28" y2="14" stroke="currentColor" stroke-width="1.4"/>
+                <line x1="16" y1="20" x2="28" y2="20" stroke="currentColor" stroke-width="1.4"/>
+                <line x1="16" y1="26" x2="24" y2="26" stroke="currentColor" stroke-width="1.4"/>
+                <line x1="11" y1="32" x2="33" y2="32" stroke="currentColor" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div class="feature-body">
+              <h2 class="feature-title">Journal</h2>
+              <p class="feature-desc">Three lines a day. Stored in this browser.</p>
+              <a href="#journal" class="feature-link" data-nav="journal">Open →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: BREATHING ==================== -->
+      <section id="view-breathing" class="view-panel view-sub" hidden aria-labelledby="breathing-heading">
+        <div class="sub-panel sub-panel--centered" id="breath-active-panel">
+          <div class="sub-top-row">
+            <button type="button" class="back-link" data-nav="home">← Back to Home</button>
+            <div class="duration-group" role="group" aria-label="Session length">
+              <button type="button" class="chip-btn" data-breath-min="1">1 min</button>
+              <button type="button" class="chip-btn is-selected" data-breath-min="2">2 min</button>
+              <button type="button" class="chip-btn" data-breath-min="3">3 min</button>
+              <button type="button" class="chip-btn" data-breath-min="5">5 min</button>
+            </div>
+          </div>
+
+          <h1 id="breathing-heading" class="sub-title">Two minutes to breathe</h1>
+          <p class="sub-lead" id="breath-lead">Follow a gentle inhale and a slightly longer exhale. Pause or stop whenever you like.</p>
+
+          <div class="pattern-group" role="group" aria-label="Breathing pattern">
+            <button type="button" class="chip-btn is-selected" data-breath-pattern="gentle" aria-pressed="true">Gentle 4·6</button>
+            <button type="button" class="chip-btn" data-breath-pattern="calm478" aria-pressed="false">4·7·8 Calm</button>
+            <button type="button" class="chip-btn" data-breath-pattern="resonance" aria-pressed="false">Resonance 5·5</button>
+            <button type="button" class="chip-btn" data-breath-pattern="sigh" aria-pressed="false">Physiological sigh</button>
+            <button type="button" class="chip-btn" data-breath-pattern="box" aria-pressed="false">Box 4·4·4·4</button>
+          </div>
+          <div class="breath-toggles">
+            <label class="skip-holds" id="skip-holds-wrap" hidden>
+              <input type="checkbox" id="breath-skip-holds">
+              <span>Skip holds (breathe in and out only)</span>
+            </label>
+            <label class="skip-holds" id="breath-audio-wrap">
+              <input type="checkbox" id="breath-audio-cues">
+              <span>Audio cues (eyes closed)</span>
+            </label>
+          </div>
+
+          <div class="breath-stage">
+            <div class="breath-halo" id="breath-halo" aria-hidden="true"></div>
+            <div class="breath-orb" id="breath-orb">
+              <span class="breath-phase" id="breath-phase">Ready</span>
+              <span class="breath-timer" id="breath-timer">02:00</span>
+            </div>
+          </div>
+
+          <p class="breath-cue" id="breath-cue" aria-live="polite">Press start when you feel settled.</p>
+
+          <div class="action-row">
+            <button type="button" id="breath-primary" class="btn-primary">Breathe now · 2 minutes</button>
+            <button type="button" id="breath-reset" class="btn-secondary">Reset</button>
+            <button type="button" id="breath-finish" class="text-btn" hidden>Finish now</button>
+          </div>
+
+          <p class="sub-safety">Breathe at your own pace. No breath holding required. Press Space to pause.</p>
+
+          <p class="other-practices">
+            Other quiet practices:
+            <button type="button" class="inline-text-link" data-nav="grounding">5-4-3-2-1 grounding</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="inline-text-link" data-nav="timer">Silent meditation timer</button>
+          </p>
+        </div>
+
+        <!-- (A) Breathing End Card -->
+        <div class="sub-panel sub-panel--centered end-card" id="breath-end-card" hidden aria-labelledby="end-card-heading">
+          <div class="sub-top-row">
+            <button type="button" class="back-link" data-nav="home">← Back to Home</button>
+          </div>
+
+          <h2 id="end-card-heading" class="end-card-title">You showed up today.</h2>
+          <p class="end-card-sub">One minute of attention is enough.</p>
+          <p class="continuity-line" id="end-continuity-line" hidden></p>
+
+          <div class="state-checkin" id="end-state-checkin" role="group" aria-label="How do you feel now?">
+            <span class="state-checkin-label">How do you feel now? (optional)</span>
+            <div class="state-checkin-row">
+              <button type="button" class="chip-btn state-chip" data-state-choice="Settled" aria-pressed="false">Settled</button>
+              <button type="button" class="chip-btn state-chip" data-state-choice="Lighter" aria-pressed="false">Lighter</button>
+              <button type="button" class="chip-btn state-chip" data-state-choice="Still busy" aria-pressed="false">Still busy</button>
+            </div>
+            <p class="state-checkin-saved" id="end-state-saved" aria-live="polite"></p>
+          </div>
+
+          <div class="end-card-actions">
+            <button type="button" id="end-practice-again" class="btn-primary">Practice again</button>
+            <button type="button" id="end-float-light" class="btn-secondary">Float a light</button>
+            <button type="button" id="end-try-another" class="btn-secondary">Try another practice</button>
+          </div>
+
+          <div class="pwa-end-prompt" id="pwa-end-prompt" hidden>
+            <p class="pwa-end-text">Save ZenGok to your home screen for offline use.</p>
+            <div class="pwa-end-actions">
+              <button type="button" id="pwa-install-btn" class="inline-text-link">Add to home screen</button>
+              <span aria-hidden="true">·</span>
+              <button type="button" id="pwa-dismiss-btn" class="text-btn text-btn--muted">Not now</button>
+            </div>
+            <p class="pwa-ios-hint" id="pwa-ios-hint" hidden>In Safari, tap Share, then choose "Add to Home Screen".</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: SOUNDS ==================== -->
+      <section id="view-sounds" class="view-panel view-sub" hidden aria-labelledby="sounds-heading">
+        <div class="sub-panel">
+          <div class="sub-top-row">
+            <button type="button" class="back-link" data-nav="home">← Back to Home</button>
+            <span class="status-badge" id="sounds-status-badge">Sound Off</span>
+          </div>
+
+          <h1 id="sounds-heading" class="sub-title">Ambient sounds</h1>
+          <p class="sub-lead">No ads. Plays quietly for hours from your device.</p>
+
+          <div class="sound-section-label">Long ambient soundscapes</div>
+          <div class="sound-grid" id="sound-grid-long">
+            <button type="button" class="sound-tile" data-sound-mode="room" data-sound-track="bowl">
+              <span class="sound-tile-name">Warm Bowl Drone</span>
+              <span class="sound-tile-desc">Slow singing-bowl harmonics for deep quiet or study</span>
+            </button>
+            <button type="button" class="sound-tile" data-sound-mode="room" data-sound-track="horizon">
+              <span class="sound-tile-name">Still Horizon</span>
+              <span class="sound-tile-desc">Gentle open-fifth ambient pad for hours of calm</span>
+            </button>
+          </div>
+
+          <div class="sound-section-label">Nature &amp; quiet room</div>
+          <div class="sound-grid" id="sound-grid-room">
+            <button type="button" class="sound-tile" data-sound-mode="room" data-sound-track="breeze">
+              <span class="sound-tile-name">Lakeside Breeze</span>
+              <span class="sound-tile-desc">Soft air and occasional gentle chimes</span>
+            </button>
+            <button type="button" class="sound-tile" data-sound-mode="room" data-sound-track="rain">
+              <span class="sound-tile-name">Soft Rain</span>
+              <span class="sound-tile-desc">Even rainfall for reading or focus</span>
+            </button>
+            <button type="button" class="sound-tile" data-sound-mode="room" data-sound-track="water">
+              <span class="sound-tile-name">Mountain Stream</span>
+              <span class="sound-tile-desc">Quiet water flow with subtle droplets</span>
+            </button>
+            <button type="button" class="sound-tile" data-sound-mode="room" data-sound-track="night">
+              <span class="sound-tile-name">Evening Calm</span>
+              <span class="sound-tile-desc">Low warm harmonic hum for winding down</span>
+            </button>
+          </div>
+
+          <div class="sound-section-label">Focus noise</div>
+          <div class="sound-grid" id="sound-grid-focus">
+            <button type="button" class="sound-tile" data-sound-mode="room" data-sound-track="brown">
+              <span class="sound-tile-name">Brown Noise</span>
+              <span class="sound-tile-desc">Deep, soft rumble for focus or tuning out noise</span>
+            </button>
+            <button type="button" class="sound-tile" data-sound-mode="room" data-sound-track="pink">
+              <span class="sound-tile-name">Pink Noise</span>
+              <span class="sound-tile-desc">Balanced, gentle hiss like steady rainfall</span>
+            </button>
+          </div>
+
+          <div class="sound-section-label">Steady rest tones</div>
+          <div class="sound-grid" id="sound-grid-sleep">
+            <button type="button" class="sound-tile" data-sound-mode="sleep" data-sound-track="delta">
+              <span class="sound-tile-name">Deep Rest</span>
+              <span class="sound-tile-desc">Soft low binaural drift for sleep</span>
+            </button>
+            <button type="button" class="sound-tile" data-sound-mode="sleep" data-sound-track="theta">
+              <span class="sound-tile-name">Quiet Drift</span>
+              <span class="sound-tile-desc">Warm meditative tone for stillness</span>
+            </button>
+            <button type="button" class="sound-tile" data-sound-mode="sleep" data-sound-track="432">
+              <span class="sound-tile-name">Warm 432 Hz</span>
+              <span class="sound-tile-desc">Smooth steady resonance with soft air</span>
+            </button>
+            <button type="button" class="sound-tile" data-sound-mode="sleep" data-sound-track="174">
+              <span class="sound-tile-name">Grounded 174 Hz</span>
+              <span class="sound-tile-desc">Low, settling foundation tone</span>
+            </button>
+          </div>
+
+          <div class="player-bar">
+            <div class="player-meta">
+              <strong id="player-track-name">Ready · Lakeside Breeze</strong>
+              <span id="player-clock">00:00 / 15:00</span>
+            </div>
+            <div class="player-progress-track" aria-hidden="true">
+              <div class="player-progress-fill" id="player-progress-fill"></div>
+            </div>
+            <div class="player-controls">
+              <button type="button" id="player-play-toggle" class="btn-primary">Play Lakeside Breeze</button>
+              <label class="volume-wrap">
+                <span>Volume</span>
+                <input type="range" id="player-volume" min="5" max="100" value="35" aria-label="Sound volume">
+              </label>
+              <label class="timer-wrap">
+                <span>Sleep timer</span>
+                <select id="player-duration" aria-label="Sleep timer">
+                  <option value="15" selected>15 min</option>
+                  <option value="30">30 min</option>
+                  <option value="45">45 min</option>
+                  <option value="60">60 min</option>
+                  <option value="120">2 hours</option>
+                  <option value="180">3 hours</option>
+                  <option value="0">Continuous</option>
+                </select>
+              </label>
+            </div>
+            <p class="sleep-timer-note" id="sleep-timer-note">Sleep timer fades out softly over the last 60 seconds.</p>
+            <div class="mixer-row">
+              <label class="timer-wrap">
+                <span>Mix in</span>
+                <select id="mix-layer" aria-label="Second sound layer">
+                  <option value="" selected>Nothing</option>
+                  <option value="bowl">Warm Bowl Drone</option>
+                  <option value="horizon">Still Horizon</option>
+                  <option value="rain">Soft Rain</option>
+                  <option value="water">Mountain Stream</option>
+                  <option value="breeze">Lakeside Breeze</option>
+                  <option value="night">Evening Calm</option>
+                  <option value="brown">Brown Noise</option>
+                  <option value="pink">Pink Noise</option>
+                </select>
+              </label>
+              <label class="volume-wrap">
+                <span>Layer volume</span>
+                <input type="range" id="mix-volume" min="5" max="100" value="45" aria-label="Second layer volume">
+              </label>
+              <span class="mixer-note" id="mix-note">Layer two sounds, e.g. rain over brown noise.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: JOURNAL ==================== -->
+      <section id="view-journal" class="view-panel view-sub" hidden aria-labelledby="journal-heading">
+        <div class="sub-panel">
+          <div class="sub-top-row">
+            <button type="button" class="back-link" data-nav="home">← Back to Home</button>
+            <button type="button" id="journal-export" class="text-btn" disabled>Export .txt</button>
+          </div>
+
+          <h1 id="journal-heading" class="sub-title">Journal</h1>
+          <p class="sub-lead">Three lines a day. Stored in this browser.</p>
+          <p class="continuity-line continuity-line--left" id="journal-continuity-line" hidden></p>
+
+          <div class="quiet-question" aria-labelledby="quiet-question-label">
+            <p class="quiet-question-label" id="quiet-question-label">Today's quiet question</p>
+            <p class="quiet-question-text" id="quiet-question-text">What is one small thing that went right today?</p>
+            <button type="button" class="feature-link" id="quiet-question-use">Reflect on this →</button>
+          </div>
+
+          <div class="prompt-row" aria-label="Optional reflection prompts">
+            <button type="button" class="chip-btn" data-prompt="One quiet moment I noticed today: ">One quiet moment</button>
+            <button type="button" class="chip-btn" data-prompt="Something I can set down for tonight: ">Set something down</button>
+            <button type="button" class="chip-btn" data-prompt="What matters most in the next hour: ">What matters next</button>
+          </div>
+
+          <label class="sr-only" for="journal-input">Write your reflection</label>
+          <textarea id="journal-input" class="journal-textarea" rows="5" placeholder="Take a breath and write whatever is on your mind..."></textarea>
+
+          <div class="journal-actions">
+            <button type="button" id="journal-save" class="btn-primary">Save reflection</button>
+            <span class="inline-status" id="journal-status" aria-live="polite"></span>
+          </div>
+
+          <div class="quiet-calendar" id="quiet-calendar-section" aria-labelledby="quiet-calendar-title">
+            <div class="quiet-calendar-head">
+              <h2 class="journal-list-title" id="quiet-calendar-title">Last 28 days</h2>
+              <span class="quiet-calendar-legend">No streaks · Blank days simply rest</span>
+            </div>
+            <div class="quiet-calendar-grid" id="quiet-calendar-grid" role="list" aria-label="Last 28 days practice state"></div>
+            <p class="quiet-calendar-detail" id="quiet-calendar-detail">Select a marked day to see your note of state.</p>
+          </div>
+
+          <div class="journal-list-wrap">
+            <h2 class="journal-list-title">Saved on this device</h2>
+            <div id="journal-list" class="journal-list"></div>
+          </div>
+
+          <div class="journal-list-wrap" id="private-lights-wrap" hidden>
+            <h2 class="journal-list-title">Lights kept on this device</h2>
+            <div id="private-lights-list" class="journal-list"></div>
+          </div>
+
+          <div class="journal-privacy-footer">
+            <button type="button" id="journal-clear-trigger" class="text-btn text-btn--muted">Clear browser data</button>
+            <div id="clear-data-confirm" class="clear-confirm-box" hidden>
+              <span>Remove all reflections, draft, and private lights from this browser?</span>
+              <div class="clear-confirm-actions">
+                <button type="button" id="journal-clear-confirm" class="btn-secondary btn-compact">Yes, clear</button>
+                <button type="button" id="journal-clear-cancel" class="text-btn">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: LEARN ==================== -->
+      <section id="view-learn" class="view-panel view-sub" hidden aria-labelledby="learn-heading">
+        <div class="sub-panel">
+          <div class="sub-top-row">
+            <button type="button" class="back-link" data-nav="home">← Back to Home</button>
+          </div>
+
+          <h1 id="learn-heading" class="sub-title">Gentle guides &amp; practices</h1>
+          <p class="sub-lead">Plain, practical ideas for taking a quiet pause.</p>
+
+          <div class="learn-grid">
+            <article class="info-tile">
+              <h2>Breathing patterns</h2>
+              <p>Gentle 4·6, Resonance 5·5, Physiological sigh, or Box breathing.</p>
+              <button type="button" class="feature-link" data-nav="breathing">Choose a pattern →</button>
+            </article>
+
+            <article class="info-tile">
+              <h2>5-4-3-2-1 grounding</h2>
+              <p>Step back to the present moment using your five senses.</p>
+              <button type="button" class="feature-link" data-nav="grounding">Start grounding →</button>
+            </article>
+
+            <article class="info-tile">
+              <h2>Silent meditation timer</h2>
+              <p>Sit for 5 to 20 minutes with a soft bowl.</p>
+              <button type="button" class="feature-link" data-nav="timer">Open timer →</button>
+            </article>
+
+            <article class="info-tile">
+              <h2>Ambient &amp; focus noise</h2>
+              <p>Rain, wind, water, brown noise, and a two-layer mix.</p>
+              <button type="button" class="feature-link" data-nav="sounds">Explore sounds →</button>
+            </article>
+
+            <article class="info-tile">
+              <h2>Float or send a light</h2>
+              <p>Keep a quiet note locally or Send a light privately.</p>
+              <button type="button" class="feature-link" data-open-float>Float a light →</button>
+            </article>
+
+            <article class="info-tile">
+              <h2>Keeping practice private</h2>
+              <p>No sign-up, no cloud. Everything stays in your browser.</p>
+              <button type="button" class="feature-link" data-nav="journal">Open journal →</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: GROUNDING (5-4-3-2-1) ==================== -->
+      <section id="view-grounding" class="view-panel view-sub" hidden aria-labelledby="grounding-heading">
+        <div class="sub-panel sub-panel--centered">
+          <div class="sub-top-row">
+            <button type="button" class="back-link" data-nav="home">← Back to Home</button>
+            <span class="step-dots" id="ground-dots" aria-hidden="true"></span>
+          </div>
+
+          <h1 id="grounding-heading" class="sub-title">5-4-3-2-1 grounding</h1>
+          <p class="sub-lead">Come back to the present moment, one sense at a time.</p>
+
+          <div class="ground-stage" id="ground-stage">
+            <span class="ground-number" id="ground-number" aria-hidden="true">5</span>
+            <p class="ground-prompt" id="ground-prompt" aria-live="polite">Notice five things you can see.</p>
+            <p class="ground-hint" id="ground-hint">Look around slowly. Name each one quietly in your mind.</p>
+          </div>
+
+          <div class="action-row" id="ground-actions">
+            <button type="button" id="ground-back" class="btn-secondary">Back</button>
+            <button type="button" id="ground-next" class="btn-primary">Next →</button>
+          </div>
+
+          <div class="action-row" id="ground-done-actions" hidden>
+            <button type="button" id="ground-restart" class="btn-secondary">Start again</button>
+            <button type="button" id="ground-journal" class="btn-secondary">Write a line in Journal</button>
+            <button type="button" class="btn-primary" data-nav="breathing">Breathe now · 2 minutes</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: SILENT MEDITATION TIMER ==================== -->
+      <section id="view-timer" class="view-panel view-sub" hidden aria-labelledby="timer-heading">
+        <div class="sub-panel sub-panel--centered">
+          <div class="sub-top-row">
+            <button type="button" class="back-link" data-nav="home">← Back to Home</button>
+            <div class="duration-group" role="group" aria-label="Timer length">
+              <button type="button" class="chip-btn" data-timer-min="5">5 min</button>
+              <button type="button" class="chip-btn is-selected" data-timer-min="10">10 min</button>
+              <button type="button" class="chip-btn" data-timer-min="15">15 min</button>
+              <button type="button" class="chip-btn" data-timer-min="20">20 min</button>
+            </div>
+          </div>
+
+          <h1 id="timer-heading" class="sub-title">Silent meditation timer</h1>
+          <p class="sub-lead">Sit in silence. A soft bowl marks start, halfway, and end.</p>
+
+          <div class="timer-ring" id="timer-ring">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle cx="100" cy="100" r="88" class="timer-ring-track"/>
+              <circle cx="100" cy="100" r="88" class="timer-ring-fill" id="timer-ring-fill"/>
+            </svg>
+            <div class="timer-center">
+              <span class="timer-clock" id="timer-clock">10:00</span>
+              <span class="timer-state" id="timer-state">Ready</span>
+            </div>
+          </div>
+
+          <label class="skip-holds timer-option">
+            <input type="checkbox" id="timer-halfway" checked>
+            <span>Halfway bell</span>
+          </label>
+
+          <div class="action-row">
+            <button type="button" id="timer-primary" class="btn-primary">Begin sitting</button>
+            <button type="button" id="timer-reset" class="btn-secondary">Reset</button>
+          </div>
+
+          <p class="timer-note" id="timer-note">Bells play even when ambient sound is off.</p>
+
+          <div class="action-row" id="timer-done-actions" hidden>
+            <button type="button" id="timer-journal" class="btn-secondary">Write a line in Journal</button>
+            <button type="button" class="btn-secondary" data-nav="home">Back to Home</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: ABOUT ==================== -->
+      <section id="view-about" class="view-panel view-sub" hidden aria-labelledby="about-heading">
+        <div class="sub-panel">
+          <div class="sub-top-row">
+            <button type="button" class="back-link" data-nav="home">← Back to Home</button>
+          </div>
+
+          <h1 id="about-heading" class="sub-title">About ZenGok</h1>
+          <p class="sub-lead">A quiet corner of the web for everyday breathing, sound, and reflection.</p>
+
+          <div class="about-grid">
+            <article class="info-tile" id="section-about">
+              <h2>Our approach</h2>
+              <p>No sign-up, no tracking, no streaks. Open, breathe, and close anytime.</p>
+            </article>
+
+            <article class="info-tile" id="section-contact">
+              <h2>Contact</h2>
+              <p>Write to <a href="mailto:admin@zengok.com" class="inline-link">admin@zengok.com</a> for feedback or accessibility notes.</p>
+            </article>
+
+            <article class="info-tile" id="section-accessibility">
+              <h2>Accessibility</h2>
+              <p>High-contrast matte paper, keyboard navigation, and reduced-motion support.</p>
+            </article>
+
+            <article class="info-tile" id="section-policies">
+              <h2>Policies</h2>
+              <p>Read our <a href="./privacy.html" class="inline-link">Privacy</a> and <a href="./terms.html" class="inline-link">Terms</a> anytime.</p>
+            </article>
+
+            <article class="info-tile" id="section-disclaimer">
+              <h2>Disclaimer</h2>
+              <p>Not medical care. Not a substitute for professional help.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="site-footer" aria-label="Site footer">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#about" data-nav="about">About</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="#contact" data-nav="about" data-focus="section-contact">Contact</a>
+        <a href="#accessibility" data-nav="about" data-focus="section-accessibility">Accessibility</a>
+      </nav>
+      <p class="footer-disclaimer">Not medical care. Not a substitute for professional help.</p>
+    </footer>
+
+    <!-- Cookie / Privacy Notice Bar (sharp right-angle buttons, zero pills) -->
+    <aside id="cookie-bar" class="cookie-bar" aria-label="Privacy notice">
+      <div class="cookie-inner">
+        <p class="cookie-text">
+          <svg class="cookie-shield" width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M9 2.2L14.5 4.4V8.8C14.5 12.2 12.1 14.8 9 15.8C5.9 14.8 3.5 12.2 3.5 8.8V4.4L9 2.2Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+          </svg>
+          <span>No tracking cookies. Nothing you write leaves your device.</span>
+        </p>
+        <div class="cookie-actions">
+          <button type="button" id="cookie-got-it" class="btn-primary cookie-btn">Got it</button>
+          <a href="./privacy.html" class="btn-secondary cookie-btn">Privacy note</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- (B) Float a light Modal (strictly hidden until triggered from Breathing End Card or Learn) -->
+  <div id="float-modal-backdrop" class="modal-backdrop" hidden>
+    <div id="float-modal" class="modal-card" role="dialog" aria-modal="true" aria-labelledby="float-modal-title">
+      <div class="modal-head">
+        <h2 id="float-modal-title" class="modal-title">Float a light</h2>
+        <button type="button" id="float-modal-close" class="modal-close" aria-label="Close">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+
+      <div id="float-compose-stage">
+        <p class="modal-prompt">What would you like to leave on the water?</p>
+
+        <div class="float-chips" role="group" aria-label="Intention presets">
+          <button type="button" class="chip-btn is-selected" data-float-chip="Calm">Calm</button>
+          <button type="button" class="chip-btn" data-float-chip="Let go">Let go</button>
+          <button type="button" class="chip-btn" data-float-chip="Thank you">Thank you</button>
+          <button type="button" class="chip-btn" data-float-chip="For someone I miss">For someone I miss</button>
+          <button type="button" class="chip-btn" data-float-chip="Write your own">Write your own</button>
+        </div>
+
+        <div id="float-custom-wrap" class="float-custom-wrap" hidden>
+          <label class="sr-only" for="float-custom-input">Write your own note</label>
+          <textarea id="float-custom-input" class="float-textarea" rows="3" maxlength="220" placeholder="Write a few quiet words to leave on the water..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="float-keep-private" class="btn-secondary">Keep it private</button>
+          <button type="button" id="float-send-light" class="btn-primary">Send this light →</button>
+        </div>
+
+        <p class="modal-privacy">Kept in your browser unless you choose to send it.</p>
+        <p id="float-status" class="modal-status" aria-live="polite"></p>
+      </div>
+
+      <div id="float-private-done" class="modal-done" hidden>
+        <p class="modal-done-title">Your light is resting on calm water.</p>
+        <p class="modal-done-note" id="float-private-text"></p>
+        <p class="modal-privacy">Kept in your browser unless you choose to send it.</p>
+        <div class="modal-actions">
+          <button type="button" id="float-another-private" class="btn-secondary">Float another light</button>
+          <button type="button" id="float-done-close" class="btn-primary">Done</button>
+        </div>
+      </div>
+
+      <div id="float-sent-done" class="modal-done" hidden>
+        <p class="modal-done-title">Your private link is ready.</p>
+        <p class="modal-done-sub">Share this link with one person. The note stays sealed until they open it.</p>
+        <div class="copy-row">
+          <input type="text" id="float-share-url" readonly aria-label="Private light link">
+          <button type="button" id="float-copy-url" class="btn-secondary">Copy</button>
+        </div>
+        <p id="float-copy-status" class="modal-status" aria-live="polite"></p>
+        <div class="modal-actions">
+          <a id="float-open-recipient" class="btn-secondary" href="#">Preview recipient card →</a>
+          <button type="button" id="float-sent-close" class="btn-primary">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
