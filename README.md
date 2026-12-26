@@ -6,14 +6,14 @@ Free guided breathing, ad-free browser ambient sounds with a 60s sleep fade-out,
 
 Live site: **[https://zengok.com](https://zengok.com/)**
 
-ZenGok is a calm, offline-ready web tool built with zero frameworks and zero tracking cookies. It includes five guided breathing timers (4-7-8, Gentle 4-6, Box 4-4-4-4, Resonance 5-5, Physiological Sigh) with optional eyes-closed audio cues, 12 ad-free browser-synthesized ambient soundscapes (brown/pink noise, rain, stream, warm bowl drone, two-layer mixer, up to 3-hour sleep timer with a smooth 60-second fade-out), 5-4-3-2-1 grounding, and a browser-only reflection journal with a non-punitive 28-day state grid and .txt export.
+ZenGok is a calm, offline-ready web tool built with zero frameworks and zero tracking cookies. It includes five guided breathing timers (4-7-8, Gentle 4-6, Box 4-4-4-4, Resonance 5-5, Physiological Sigh) with optional eyes-closed audio cues, 17 ad-free browser-synthesized ambient soundscapes (brown/pink noise, rain, stream, warm bowl drone, two-layer mixer, up to 3-hour sleep timer with a smooth 60-second fade-out), 5-4-3-2-1 grounding, and a browser-only reflection journal with a non-punitive 28-day state grid and .txt export.
 
 ## Features
 
 - **No sign-up · No tracking cookies · No streaks · Works offline**
 - **Zero dependencies**: plain HTML, CSS, vanilla ES modules, and inline SVGs (~140 KB total, no build step).
 - **Guided breathing**: five patterns — 4-7-8, Gentle 4-6 (default, no holds), Box 4-4-4-4 (with skip-holds toggle), Resonance 5-5, and Physiological Sigh — with a 19-second single-clock `requestAnimationFrame` 4-7-8 homepage ring, optional eyes-closed audio cues, Spacebar pause, and Screen Wake Lock.
-- **100% browser-synthesized audio**: 12 tracks (Warm Bowl Drone, Still Horizon, Lakeside Breeze, Soft Rain, Mountain Stream, Evening Calm, Brown Noise, Pink Noise, Deep Rest, Quiet Drift, Warm 432 Hz, Grounded 174 Hz) with a two-layer mixer, gentle 35% start with 1.5s fade-in, timers up to 3 hours or continuous play, and a smooth **60-second fade-out**. No MP3 files — every sound is generated with the Web Audio API.
+- **100% browser-synthesized audio**: 17 tracks (Warm Bowl Drone, Still Horizon, Lakeside Breeze, Soft Rain, Mountain Stream, Evening Calm, Fireplace, Distant Thunder, Quiet Library, Ocean Waves, Brown Noise, Pink Noise, Soft Fan, Deep Rest, Quiet Drift, Warm 432 Hz, Grounded 174 Hz) with a two-layer mixer, gentle 35% start with 1.5s fade-in, timers up to 3 hours or continuous play, and a smooth **60-second fade-out**. No MP3 files — every sound is generated with the Web Audio API.
 - **5-4-3-2-1 grounding**: a step-by-step sensory exercise to come back to the present moment.
 - **Local-only Journal**: 30 rotating daily quiet questions, a non-punitive 28-day state grid (`Settled` / `Lighter` / `Still busy` — blank days simply rest), auto-saved drafts, one-click `.txt` export, and one-click Clear browser data.
 - **Float a light**: leave a quiet intention on still water, kept privately in your browser. (Sending a sealed light link uses the live site's API; on a static self-host that one action will simply report it cannot connect.)
@@ -36,13 +36,13 @@ npx serve .
 
 Then open `http://localhost:8080`. To host on **GitHub Pages**, push this folder to a repository and enable Pages from the `main` branch root (`/`).
 
-## How to Test Offline Mode (Breathing + All 12 Sounds)
+## How to Test Offline Mode (Breathing + All 17 Sounds)
 
-Because all 12 soundscapes and breath cues are generated mathematically via the Web Audio API (no external MP3 files), everything works offline once loaded once:
+Because all 17 soundscapes and breath cues are generated mathematically via the Web Audio API (no external MP3 files), everything works offline once loaded once:
 
 1. Open the app while online so `sw.js` caches the core static files.
 2. In Chrome/Edge DevTools (`F12`) → **Network** tab → switch throttling from `No throttling` to **Offline** (or turn on Airplane Mode on mobile after adding to Home Screen).
-3. Reload the page: the 4-7-8 breathing timer, eyes-closed audio cues, all 12 ambient soundscapes, two-layer mixer, and local Journal all continue working with zero network access.
+3. Reload the page: the 4-7-8 breathing timer, eyes-closed audio cues, all 17 ambient soundscapes, two-layer mixer, and local Journal all continue working with zero network access.
 
 ## What We'd Love Help Testing
 
